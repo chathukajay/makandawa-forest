@@ -1,0 +1,38 @@
+import { About, Closing } from "@/components/About";
+import { Biodiversity } from "@/components/Biodiversity";
+import { Conservation } from "@/components/Conservation";
+import { DidYouKnow } from "@/components/DidYouKnow";
+import { Discover, StatsBand } from "@/components/Discover";
+import { Experiences } from "@/components/Experiences";
+import { Gallery } from "@/components/Gallery";
+import { Header } from "@/components/Header";
+import { HeroLiving } from "@/components/HeroLiving";
+import { Preloader } from "@/components/Preloader";
+import { Quiz } from "@/components/Quiz";
+import { Research } from "@/components/Research";
+import { Visit } from "@/components/Visit";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
+
+export default function Home() {
+  return (
+    <SmoothScroll>
+      <Preloader />
+      <Header />
+      <main>
+        <HeroLiving />
+        <StatsBand />
+        <Discover />
+        <Biodiversity />
+        <Experiences />
+        <Research />
+        <Conservation />
+        <DidYouKnow />
+        <Quiz />
+        <Gallery />
+        <Visit />
+        <About />
+        <Closing />
+      </main>
+    </SmoothScroll>
+  );
+}

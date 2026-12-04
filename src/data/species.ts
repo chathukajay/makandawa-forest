@@ -1,0 +1,658 @@
+/**
+ * Species data — kept separate from the UI so the group can edit it.
+ *
+ * evidence:
+ *   "reported"    → named for Makandawa / Kitulgala by the sources listed on the species.
+ *   "regional"    → a Sri Lankan wet-zone species NOT yet confirmed for Makandawa
+ *                   by our sources. Shown so visitors learn the wider ecosystem; the
+ *                   page labels it clearly. Promote to "reported" only with evidence.
+ *   "placeholder" → a slot for the group's own verified record.
+ *
+ * photo:  put your own photograph in /public/images/species/ and set e.g.
+ *         photo: "/images/species/grey-hornbill.jpg". It overrides `wiki`.
+ * wiki:   English Wikipedia article title. While no photo is set, the page loads
+ *         that article's lead image (Wikimedia Commons) and credits it.
+ */
+
+export type Category = "mammals" | "birds" | "reptiles" | "amphibians" | "fish" | "butterflies" | "flora";
+export type Evidence = "reported" | "regional" | "placeholder";
+export type Source = { label: string; url: string };
+
+export type Species = {
+  id: string;
+  category: Category;
+  common: string;
+  scientific: string;
+  endemic: boolean | null; // null = to be verified
+  status: string; // IUCN Red List category where verified, else "To be verified"
+  evidence: Evidence;
+  description: string;
+  facts: string[];
+  habitat: string;
+  importance: string;
+  tags?: string[];
+  wiki?: string;
+  photo?: string;
+  sources: Source[];
+};
+
+export const categories: { id: Category; label: string; blurb: string }[] = [
+  { id: "birds", label: "Birds", blurb: "Makandawa's best-known residents — a birding site for endemic forest species." },
+  { id: "mammals", label: "Mammals", blurb: "Squirrels, primates and shy night animals of the wet zone." },
+  { id: "butterflies", label: "Butterflies", blurb: "Swallowtails, nymphs and leaf mimics along the forest edge." },
+  { id: "reptiles", label: "Reptiles", blurb: "Camouflaged lizards of the rainforest understorey." },
+  { id: "amphibians", label: "Amphibians", blurb: "Frogs of the streams and wet leaf litter." },
+  { id: "fish", label: "Fish", blurb: "Small, colourful endemic fish of the forest streams." },
+  { id: "flora", label: "Flora", blurb: "Palms, dipterocarps, orchids and medicinal plants." },
+];
+
+const S = {
+  wikiKitulgala: { label: "Wikipedia — Kitulgala", url: "https://en.wikipedia.org/wiki/Kitulgala" },
+  kba: { label: "Key Biodiversity Areas — Kithulgala (15306)", url: "https://www.keybiodiversityareas.org/site/factsheet/15306" },
+  iba: { label: "BirdLife DataZone — Kithulgala IBA", url: "https://datazone.birdlife.org/site/factsheet/kithulgala-iba-sri-lanka/details" },
+  slTravel: { label: "Sri Lanka Travel Pages — Makandawa Forest Reserve", url: "https://srilankatravelpages.com/?p=37123" },
+  blueLanka: { label: "Blue Lanka Tours — Makandawa Forest", url: "https://www.bluelankatours.com/?p=48705" },
+  lakpura: { label: "Lakpura — Makandawa Rain Forest", url: "https://www.lakpura.com/de/pages/makandawa-rain-forest" },
+  uma: { label: "Travel with Uma — Makandawa Rain Forest", url: "https://travelwithuma.com/national-park/makandawa-rain-forest" },
+  iucn: { label: "IUCN Red List (check current category)", url: "https://www.iucnredlist.org/" },
+  kbaSpecies: { label: "KBA assessment — Kithulgala species list", url: "https://www.keybiodiversityareas.org/site/factsheet/15306/assessment" },
+  exotic: { label: "Exotic Birding — Kitulgala-Kelani Valley checklist", url: "https://www.exoticbirding.com/sri-lanka/kitulgala-kelani/checklist.html" },
+  fdDisplay: { label: "Forest Conservation Dept. (Kitulgala Range) display — photographed on our field visit", url: "#research" },
+};
+
+export const species: Species[] = [
+  // ───────────── BIRDS ─────────────
+  {
+    id: "grey-hornbill",
+    photo: "/images/species/grey-hornbill.webp",
+    category: "birds",
+    common: "Sri Lanka Grey Hornbill",
+    scientific: "Ocyceros gingalensis",
+    endemic: true,
+    status: "Least Concern",
+    evidence: "reported",
+    description:
+      "A medium-sized hornbill usually seen in pairs or small family groups moving between fruiting trees in the canopy. Its loud cackling call carries far through the forest.",
+    facts: [
+      "Like other hornbills, the female seals herself inside a tree hole to nest while the male feeds her through a narrow slit.",
+      "Listed for the Kithulgala Key Biodiversity Area.",
+    ],
+    habitat: "Forest canopy and tall trees, including lowland rainforest.",
+    importance: "Eats forest fruits and spreads their seeds, helping the forest regenerate.",
+    wiki: "Sri Lanka grey hornbill",
+    sources: [S.kba, S.slTravel],
+  },
+  {
+    id: "spurfowl",
+    category: "birds",
+    common: "Sri Lanka Spurfowl",
+    scientific: "Galloperdix bicalcarata",
+    endemic: true,
+    status: "Least Concern",
+    evidence: "reported",
+    description:
+      "A shy, ground-living bird of dense forest. It is heard far more often than seen — its ringing calls echo through the undergrowth at dawn.",
+    facts: [
+      "Its scientific name refers to the spurs on the male's legs.",
+      "Recorded as a trigger species of the Kithulgala Important Bird Area.",
+    ],
+    habitat: "Dense undergrowth on the floor of wet-zone forest.",
+    importance: "Part of the forest-floor food web, feeding on seeds, berries and small invertebrates in the leaf litter.",
+    wiki: "Sri Lanka spurfowl",
+    sources: [S.iba, S.wikiKitulgala],
+  },
+  {
+    id: "green-billed-coucal",
+    photo: "/images/species/green-billed-coucal.webp",
+    category: "birds",
+    common: "Green-billed Coucal",
+    scientific: "Centropus chlororhynchos",
+    endemic: true,
+    status: "Vulnerable",
+    evidence: "reported",
+    description:
+      "One of Sri Lanka's rarest and most secretive forest birds: a dark, long-tailed coucal with a pale green bill that keeps to tangled undergrowth.",
+    facts: [
+      "Kitulgala is one of the places birders travel to in hope of seeing it.",
+      "Its deep, booming call is often the only sign it is nearby.",
+    ],
+    habitat: "Dense undergrowth and bamboo thickets in undisturbed lowland rainforest.",
+    importance: "Depends on intact forest, so its presence is a sign of a healthy habitat.",
+    wiki: "Green-billed coucal",
+    sources: [S.wikiKitulgala, S.blueLanka, S.iucn],
+  },
+  {
+    id: "layards-parakeet",
+    category: "birds",
+    common: "Layard's Parakeet",
+    scientific: "Psittacula calthrapae",
+    endemic: true,
+    status: "Least Concern",
+    evidence: "reported",
+    description:
+      "A green parakeet with a blue-grey head and long tail, usually seen in noisy small flocks flying fast over the forest canopy.",
+    facts: ["Named after the 19th-century naturalist Edgar Leopold Layard.", "Often heard before it is seen."],
+    habitat: "Forest and forest edges in the wet zone and hills.",
+    importance: "Feeds on fruits, seeds and flowers — part of the canopy's seed and pollen network.",
+    wiki: "Layard's parakeet",
+    sources: [S.wikiKitulgala, S.slTravel, S.blueLanka],
+  },
+  {
+    id: "serendib-scops-owl",
+    photo: "/images/species/serendib-scops-owl.webp",
+    category: "birds",
+    common: "Serendib Scops Owl",
+    scientific: "Otus thilohoffmanni",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A small, rufous owl of dense lowland rainforest. It was only described to science in 2004, after being identified first by its unfamiliar call.",
+    facts: [
+      "One of the most recently described birds in Sri Lanka.",
+      "Wikipedia lists Kitulgala among the places where it can be found.",
+    ],
+    habitat: "Dense understorey of lowland wet-zone rainforest.",
+    importance: "A night-time predator of insects; a flagship for protecting lowland forest.",
+    wiki: "Serendib scops owl",
+    sources: [S.wikiKitulgala, S.fdDisplay, S.iucn],
+  },
+  {
+    id: "orange-billed-babbler",
+    category: "birds",
+    common: "Orange-billed Babbler",
+    scientific: "Argya rufescens",
+    endemic: true,
+    status: "Near Threatened (as listed for the Kithulgala KBA)",
+    evidence: "reported",
+    description:
+      "A rufous-brown babbler with a bright orange bill that moves through the forest in chattering groups.",
+    facts: [
+      "Its noisy flocks often lead mixed-species feeding flocks in Sri Lankan rainforests.",
+      "Also known as the Sri Lanka Rufous Babbler.",
+    ],
+    habitat: "Wet-zone rainforest from the lowlands into the hills.",
+    importance: "Its flocks disturb insects that other birds then catch, holding mixed flocks together.",
+    wiki: "Orange-billed babbler",
+    sources: [S.slTravel, S.kba],
+  },
+  {
+    id: "blue-magpie",
+    category: "birds",
+    common: "Sri Lanka Blue Magpie",
+    scientific: "Urocissa ornata",
+    endemic: true,
+    status: "Vulnerable",
+    evidence: "reported",
+    description:
+      "A striking blue bird with a chestnut head and wings, red bill and long white-tipped tail — one of Sri Lanka's most photographed endemics.",
+    facts: ["Travels in small family groups.", "Feeds on insects, small frogs and lizards and fruit."],
+    habitat: "Tall, undisturbed wet-zone forest.",
+    importance: "Needs large areas of connected forest — habitat loss is its main threat.",
+    wiki: "Sri Lanka blue magpie",
+    sources: [S.blueLanka, S.fdDisplay, S.iucn],
+  },
+  {
+    id: "chestnut-backed-owlet",
+    photo: "/images/species/chestnut-backed-owlet.webp",
+    category: "birds",
+    common: "Chestnut-backed Owlet",
+    scientific: "Glaucidium castanotum",
+    endemic: true,
+    status: "Near Threatened (as listed for the Kithulgala KBA)",
+    evidence: "reported",
+    description:
+      "A tiny barred owl with a chestnut back that is often active during the day, calling from forest trees.",
+    facts: ["Small enough to fit in a hand, but a capable hunter of insects and small animals."],
+    habitat: "Wet-zone forest and well-wooded areas.",
+    importance: "Keeps insect and small-animal populations in balance.",
+    wiki: "Chestnut-backed owlet",
+    sources: [S.blueLanka, S.kba, S.iba],
+  },
+  {
+    id: "spot-winged-thrush",
+    category: "birds",
+    common: "Spot-winged Thrush",
+    scientific: "Geokichla spiloptera",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A boldly spotted ground thrush that searches the leaf litter in shady forest. Its rich song fills the forest at dawn.",
+    facts: ["Named in Wikipedia's list of birds that birders seek at Kitulgala."],
+    habitat: "Shady forest floor in the wet zone.",
+    importance: "Feeds on invertebrates in leaf litter, part of decomposition food chains.",
+    wiki: "Spot-winged thrush",
+    sources: [S.wikiKitulgala, S.iucn],
+  },
+  {
+    id: "crested-treeswift",
+    category: "birds",
+    common: "Crested Treeswift",
+    scientific: "Hemiprocne coronata",
+    endemic: false,
+    status: "Least Concern",
+    evidence: "reported",
+    description:
+      "An elegant grey swift with a tall crest that hunts insects in flight over the forest and perches upright on bare branches.",
+    facts: ["Builds one of the smallest nests of any bird — a tiny cup glued to a branch, holding a single egg."],
+    habitat: "Open forest, forest edges and clearings.",
+    importance: "Catches flying insects above the canopy.",
+    wiki: "Crested treeswift",
+    sources: [S.wikiKitulgala],
+  },
+
+  {
+    id: "red-faced-malkoha",
+    category: "birds",
+    common: "Red-faced Malkoha",
+    scientific: "Phaenicophaeus pyrrhocephalus",
+    endemic: true,
+    status: "Vulnerable",
+    evidence: "reported",
+    photo: "/images/species/red-faced-malkoha.webp",
+    description:
+      "A large, long-tailed cuckoo with a bright red bare face, black back and white underparts. It moves quietly through the mid-canopy, often in mixed-species flocks.",
+    facts: [
+      "Listed for the Kithulgala Key Biodiversity Area.",
+      "One of the most sought-after endemic birds for visiting birdwatchers.",
+    ],
+    habitat: "Tall, undisturbed lowland and mid-elevation rainforest.",
+    importance: "Hunts caterpillars and other large insects; needs intact forest, so it is a sign of habitat quality.",
+    sources: [S.kbaSpecies, S.iba, S.exotic],
+  },
+  {
+    id: "yellow-fronted-barbet",
+    category: "birds",
+    common: "Yellow-fronted Barbet",
+    scientific: "Psilopogon flavifrons",
+    endemic: true,
+    status: "Least Concern",
+    evidence: "reported",
+    photo: "/images/species/yellow-fronted-barbet.webp",
+    description:
+      "A bright green barbet with a golden-yellow forehead and blue face. Its loud, repetitive call is one of the classic sounds of Sri Lanka's wet zone.",
+    facts: ["Excavates its nest hole in soft, dead wood.", "Often the first endemic bird visitors see at Kitulgala."],
+    habitat: "Wet-zone forest, forest edges and well-wooded gardens.",
+    importance: "Eats figs and other fruits and spreads their seeds.",
+    sources: [S.kbaSpecies, S.iba, S.exotic],
+  },
+
+  // ───────────── MAMMALS ─────────────
+  {
+    id: "grizzled-giant-squirrel",
+    photo: "/images/species/grizzled-giant-squirrel.webp",
+    category: "mammals",
+    common: "Grizzled Giant Squirrel",
+    scientific: "Ratufa macroura",
+    endemic: false,
+    status: "Near Threatened",
+    evidence: "reported",
+    description:
+      "A large squirrel with a grizzled grey-brown coat and long bushy tail. Lakpura notes it is the mammal visitors most often see at Makandawa.",
+    facts: ["Found in Sri Lanka and southern India.", "Spends almost all its life in the trees."],
+    habitat: "Tall trees in forest and riverside woodland.",
+    importance: "Eats fruits, seeds and leaves, dispersing some seeds through the canopy.",
+    wiki: "Grizzled giant squirrel",
+    sources: [S.lakpura, S.iucn],
+  },
+  {
+    id: "red-slender-loris",
+    photo: "/images/species/red-slender-loris.webp",
+    category: "mammals",
+    common: "Red Slender Loris",
+    scientific: "Loris tardigradus",
+    endemic: true,
+    status: "Endangered",
+    evidence: "reported",
+    description:
+      "A small, slow-moving primate with huge eyes that is active at night. Lakpura notes it is seen only rarely at Makandawa.",
+    facts: ["Moves slowly and deliberately along branches rather than leaping.", "Its large eyes help it hunt insects in the dark."],
+    habitat: "Lowland wet-zone forest.",
+    importance: "A night-time insect hunter and a flagship species for protecting lowland forest.",
+    wiki: "Red slender loris",
+    sources: [S.lakpura, S.iucn],
+  },
+  {
+    id: "purple-faced-langur",
+    photo: "/images/species/purple-faced-langur.webp",
+    category: "mammals",
+    common: "Purple-faced Langur",
+    scientific: "Semnopithecus vetulus",
+    endemic: true,
+    status: "Endangered",
+    evidence: "regional",
+    description:
+      "A leaf-eating monkey of Sri Lanka's forests with a dark face and pale whiskers, living in family troops in the canopy.",
+    facts: ["Mainly eats leaves, which it digests with a specialised stomach."],
+    habitat: "Wet-zone forest and wooded areas.",
+    importance: "Feeds on leaves, fruits and flowers, shaping the canopy and spreading seeds.",
+    wiki: "Purple-faced langur",
+    sources: [S.iucn],
+  },
+  {
+    id: "toque-macaque",
+    category: "mammals",
+    common: "Toque Macaque",
+    scientific: "Macaca sinica",
+    endemic: true,
+    status: "Endangered",
+    evidence: "regional",
+    description:
+      "Sri Lanka's endemic macaque, recognised by the swirl of hair on its crown that looks like a cap (a 'toque').",
+    facts: ["Lives in large social troops with complex hierarchies."],
+    habitat: "Forests across Sri Lanka.",
+    importance: "An important seed disperser. Please never feed wild monkeys.",
+    wiki: "Toque macaque",
+    sources: [S.iucn],
+  },
+
+  // ───────────── BUTTERFLIES ─────────────
+  {
+    id: "tree-nymph",
+    category: "butterflies",
+    common: "Ceylon Tree Nymph",
+    scientific: "Idea iasonia",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A large, pale butterfly with black markings that floats slowly through forest clearings like drifting paper.",
+    facts: ["Its slow, gliding flight makes it one of the easiest forest butterflies to photograph."],
+    habitat: "Wet-zone forest and forest edges.",
+    importance: "A pollinator of forest flowers.",
+    wiki: "Idea iasonia",
+    sources: [S.blueLanka],
+  },
+  {
+    id: "blue-mormon",
+    category: "butterflies",
+    common: "Blue Mormon",
+    scientific: "Papilio polymnestor",
+    endemic: false,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A big black swallowtail with shining blue wing panels. It is Sri Lanka's national butterfly.",
+    facts: ["Found in Sri Lanka and southern India.", "Caterpillars feed on plants of the citrus family."],
+    habitat: "Forests, gardens and forest edges.",
+    importance: "A strong-flying pollinator.",
+    wiki: "Blue Mormon",
+    sources: [S.blueLanka],
+  },
+  {
+    id: "red-helen",
+    category: "butterflies",
+    common: "Red Helen",
+    scientific: "Papilio helenus",
+    endemic: false,
+    status: "To be verified",
+    evidence: "reported",
+    description: "A black swallowtail with a bold cream-white patch on the hindwings, usually seen in shaded forest.",
+    facts: ["Visits flowers in the forest understorey and along streams."],
+    habitat: "Shady forest and forest streams.",
+    importance: "A pollinator of forest flowers.",
+    wiki: "Papilio helenus",
+    sources: [S.blueLanka],
+  },
+  {
+    id: "tawny-rajah",
+    category: "butterflies",
+    common: "Tawny Rajah",
+    scientific: "Charaxes psaphon",
+    endemic: null,
+    status: "To be verified",
+    evidence: "reported",
+    description: "A fast, powerful orange-brown butterfly often seen high in the canopy or feeding on tree sap and fallen fruit.",
+    facts: ["Charaxes butterflies are among the strongest flyers of the forest."],
+    habitat: "Forest canopy and edges.",
+    importance: "Feeds on sap and rotting fruit, part of the forest's recycling chain.",
+    wiki: "Charaxes psaphon",
+    sources: [S.blueLanka],
+  },
+  {
+    id: "blue-oakleaf",
+    category: "butterflies",
+    common: "Blue Oakleaf",
+    scientific: "Kallima philarchus",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "With wings closed it looks exactly like a dead leaf — complete with a 'midrib' and 'stalk'. Open, it flashes deep blue and orange.",
+    facts: ["A classic example of camouflage by leaf mimicry."],
+    habitat: "Shady forest interior.",
+    importance: "Prey for birds and lizards; a showcase of rainforest adaptation.",
+    wiki: "Kallima philarchus",
+    sources: [S.blueLanka],
+  },
+  {
+    id: "common-bluebottle",
+    category: "butterflies",
+    common: "Common Bluebottle",
+    scientific: "Graphium sarpedon",
+    endemic: false,
+    status: "To be verified",
+    evidence: "reported",
+    description: "A fast swallowtail with a vivid blue-green band across black wings, often seen drinking at damp ground by streams.",
+    facts: ["Groups gather at wet sand to 'puddle' for minerals."],
+    habitat: "Forest edges, clearings and riverbanks.",
+    importance: "Pollinator; indicator of healthy riverside habitat.",
+    wiki: "Graphium sarpedon",
+    sources: [S.blueLanka],
+  },
+
+  // ───────────── REPTILES ─────────────
+  {
+    id: "hump-nosed-lizard",
+    category: "reptiles",
+    common: "Hump-nosed Lizard",
+    scientific: "Lyriocephalus scutatus",
+    endemic: true,
+    status: "To be verified",
+    evidence: "regional",
+    description:
+      "A slow, heavily-built green lizard with a distinctive bump on its snout, found in Sri Lanka's wet-zone forests.",
+    facts: ["Relies on camouflage rather than speed — it often stays still when approached."],
+    habitat: "Shady wet-zone rainforest.",
+    importance: "Feeds on earthworms and insects on the forest floor.",
+    wiki: "Lyriocephalus",
+    sources: [S.iucn],
+  },
+  {
+    id: "green-forest-lizard",
+    category: "reptiles",
+    common: "Green Forest Lizard",
+    scientific: "Calotes calotes",
+    endemic: false,
+    status: "Least Concern",
+    evidence: "regional",
+    description: "A bright green lizard with a spiny crest. Breeding males develop a red head.",
+    facts: ["Can change its colour depending on mood and temperature."],
+    habitat: "Forest, forest edges and home gardens.",
+    importance: "Controls insect populations.",
+    wiki: "Calotes calotes",
+    sources: [S.iucn],
+  },
+  {
+    id: "reptile-record",
+    category: "reptiles",
+    common: "Your reptile record",
+    scientific: "Add a verified species",
+    endemic: null,
+    status: "—",
+    evidence: "placeholder",
+    description:
+      "Sources describe several endemic reptiles at Makandawa without naming them. Add a species here once your group has a verified record (photo, date, location, identifier).",
+    facts: ["Edit src/data/species.ts to fill this card."],
+    habitat: "—",
+    importance: "—",
+    sources: [S.lakpura],
+  },
+
+  // ───────────── AMPHIBIANS ─────────────
+  {
+    id: "hourglass-tree-frog",
+    category: "amphibians",
+    common: "Common Hourglass Tree Frog",
+    scientific: "Polypedates cruciger",
+    endemic: true,
+    status: "Least Concern",
+    evidence: "regional",
+    description: "A large tree frog named for the hourglass-shaped marking on its back. It lays its eggs in a foam nest above water.",
+    facts: ["Tadpoles drop from the foam nest into the water below when they hatch."],
+    habitat: "Forest, plantations and gardens near water.",
+    importance: "Frogs are sensitive to pollution — healthy frog populations mean clean water.",
+    wiki: "Polypedates cruciger",
+    sources: [S.iucn],
+  },
+  {
+    id: "amphibian-record",
+    category: "amphibians",
+    common: "Your amphibian record",
+    scientific: "Add a verified species",
+    endemic: null,
+    status: "—",
+    evidence: "placeholder",
+    description:
+      "Sri Lanka's wet zone is very rich in endemic frogs. Add the species your group records at Makandawa, with a photograph and an expert identification.",
+    facts: ["Edit src/data/species.ts to fill this card."],
+    habitat: "—",
+    importance: "—",
+    sources: [],
+  },
+
+
+  // ───────────── FISH ─────────────
+  {
+    id: "black-ruby-barb",
+    category: "fish",
+    common: "Black Ruby Barb",
+    scientific: "Pethia nigrofasciata",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A small stream fish with bold black vertical bands. Breeding males turn deep ruby-red at the head. Shown on the Forest Conservation Department's Makandawa display.",
+    facts: ["Lives in shaded, clear, slow-flowing rainforest streams."],
+    habitat: "Clear, shaded forest streams in the wet zone.",
+    importance: "Feeds on small invertebrates and algae; needs clean, shaded water — a sign of healthy streams.",
+    wiki: "Pethia nigrofasciata",
+    sources: [S.fdDisplay, S.iucn],
+  },
+  {
+    id: "cherry-barb",
+    category: "fish",
+    common: "Cherry Barb",
+    scientific: "Puntius titteya",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A tiny barb named for the cherry-red colour of breeding males. Also shown on the Forest Conservation Department's Makandawa display.",
+    facts: ["Popular in the aquarium trade — wild fish should never be collected from the reserve."],
+    habitat: "Shaded streams and pools with leaf litter.",
+    importance: "Part of the stream food web; sensitive to siltation when forest is cleared.",
+    wiki: "Cherry barb",
+    sources: [S.fdDisplay, S.iucn],
+  },
+
+  // ───────────── FLORA ─────────────
+  {
+    id: "kitul-palm",
+    category: "flora",
+    common: "Kitul Palm (Fishtail Palm)",
+    scientific: "Caryota urens",
+    endemic: false,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A tall palm with fishtail-shaped leaflets. Kitulgala takes its name from the kitul palm. Its tapped sap is boiled into kitul treacle and jaggery.",
+    facts: ["The town name 'Kitulgala' comes from this palm.", "Kitul tapping is a traditional village craft."],
+    habitat: "Wet-zone forest edges, villages and home gardens.",
+    importance: "A cultural and economic plant linking forest and community livelihoods.",
+    tags: ["Important trees", "Useful plants"],
+    wiki: "Caryota urens",
+    sources: [S.wikiKitulgala],
+  },
+  {
+    id: "balanocarpus",
+    category: "flora",
+    common: "Rare dipterocarp of Kitulgala",
+    scientific: "Balanocarpus kitulgallensis",
+    endemic: null,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "A source reports that only a few trees of this dipterocarp (family Dipterocarpaceae) remain, in this forest. The name is given as reported — check its current accepted name with a botanist or a botanical database.",
+    facts: ["Dipterocarps are the giant trees that form the canopy of Asian rainforests."],
+    habitat: "Lowland rainforest.",
+    importance: "Extremely rare trees are irreplaceable; protecting the forest protects the last individuals.",
+    tags: ["Rare species", "Important trees"],
+    sources: [S.uma],
+  },
+  {
+    id: "endemic-orchids",
+    category: "flora",
+    common: "Endemic orchids",
+    scientific: "Species to be confirmed",
+    endemic: true,
+    status: "To be verified",
+    evidence: "reported",
+    description:
+      "Sources report several rare orchids endemic to Sri Lanka in the reserve. Add each species separately once your group confirms its identity.",
+    facts: ["Many rainforest orchids grow on tree branches (epiphytes), not in soil."],
+    habitat: "Tree trunks, branches and shaded rocks in humid forest.",
+    importance: "Orchids depend on specific pollinators and fungi — sensitive indicators of forest health.",
+    tags: ["Endemic plants", "Rare species"],
+    sources: [S.uma, S.slTravel],
+  },
+  {
+    id: "hora",
+    category: "flora",
+    common: "Hora",
+    scientific: "Dipterocarpus zeylanicus",
+    endemic: true,
+    status: "To be verified",
+    evidence: "regional",
+    description: "A tall endemic dipterocarp of Sri Lanka's lowland wet zone, with a straight, pale trunk.",
+    facts: ["Dipterocarp seeds have wing-like sepals that make them spin as they fall."],
+    habitat: "Lowland wet-zone rainforest.",
+    importance: "A canopy tree that shelters many other species.",
+    tags: ["Endemic plants", "Important trees"],
+    wiki: "Dipterocarpus zeylanicus",
+    sources: [S.iucn],
+  },
+  {
+    id: "na-tree",
+    category: "flora",
+    common: "Na (Ceylon Ironwood)",
+    scientific: "Mesua ferrea",
+    endemic: false,
+    status: "To be verified",
+    evidence: "regional",
+    description: "Sri Lanka's national tree. New leaves emerge bright red before turning green; the flowers are white and fragrant.",
+    facts: ["Its timber is extremely hard — hence 'ironwood'.", "Parts of the tree are used in traditional medicine."],
+    habitat: "Wet-zone forests; widely planted.",
+    importance: "A culturally important tree and a source of nectar for insects.",
+    tags: ["Important trees", "Medicinal plants"],
+    wiki: "Mesua ferrea",
+    sources: [S.iucn],
+  },
+  {
+    id: "medicinal-record",
+    category: "flora",
+    common: "Your medicinal plant record",
+    scientific: "Add a verified species",
+    endemic: null,
+    status: "—",
+    evidence: "placeholder",
+    description:
+      "Add medicinal plants your group documents at Makandawa, ideally confirmed with a local Ayurvedic practitioner or botanist. Never harvest plants inside the reserve.",
+    facts: ["Edit src/data/species.ts to fill this card."],
+    habitat: "—",
+    importance: "—",
+    tags: ["Medicinal plants"],
+    sources: [],
+  },
+];
