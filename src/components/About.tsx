@@ -36,7 +36,6 @@ export function About() {
               ["University", project.university],
               ["Faculty", project.faculty],
               ["Module", project.module],
-              ["Group", project.group],
             ].map(([k, v]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 border-b border-ink/10 pb-3">
                 <dt className="font-semibold text-ink/55">{k}</dt>
@@ -50,16 +49,6 @@ export function About() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div data-reveal className="rounded-[22px] bg-paper p-6 sm:col-span-2">
-            <p className="label text-emerald">Team</p>
-            <ul className="mt-4 flex flex-wrap gap-2 text-[0.92rem]">
-              {project.students.map((s) => (
-                <li key={s}>
-                  <Value v={s} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal className="rounded-[22px] bg-paper p-6">
             <p className="label text-emerald">Objectives</p>
             <ul className="mt-4 space-y-2.5 text-[0.92rem] leading-relaxed text-ink/80">
               {project.objectives.map((o) => (
@@ -70,17 +59,16 @@ export function About() {
               ))}
             </ul>
           </div>
-          <div data-reveal data-delay="0.08" className="rounded-[22px] bg-forest p-6 text-cream">
+          <div data-reveal data-delay="0.08" className="rounded-[22px] bg-forest p-6 text-cream sm:col-span-2">
             <p className="label text-moss">Research & campaign activities</p>
             <ul className="mt-4 space-y-2.5 text-[0.92rem] leading-relaxed">
               {project.activities.map((a) => (
                 <li key={a} className="flex gap-2">
                   <span className="text-moss">✦</span>
-                  <span className="text-cream/80">{a.replace("[EDIT] ", "")}</span>
+                  <span className="text-cream/80">{a}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[0.72rem] text-cream/45">Placeholders — edit in src/data/site.ts</p>
           </div>
         </div>
       </div>

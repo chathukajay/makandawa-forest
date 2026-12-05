@@ -24,6 +24,7 @@ Requires Node.js 20+.
 | 01 | Discover Makandawa | `components/Discover.tsx` | clip-path reveals, parallax, anime.js contour lines |
 | 02 | Biodiversity explorer + species profiles | `components/Biodiversity.tsx` | GSAP stagger, modal |
 | 03 | Experiences (reserve vs wider Kitulgala) | `components/Experiences.tsx` | pinned horizontal scroll (desktop), swipe (mobile) |
+| — | Packages — camping, glamping, yoga & meditation, groups | `components/Packages.tsx`, `data/packages.ts` | motion (tabs, layout, expandable cards) |
 | 04 | Research & Learning Centre | `components/Research.tsx` | reveals |
 | 05 | Conservation campaign + posters | `components/Conservation.tsx` | scroll-scrubbed slogan, **Three.js fireflies** |
 | 06 | Did You Know? flip cards | `components/DidYouKnow.tsx` | anime.js grid stagger, CSS 3D flip |
@@ -78,4 +79,4 @@ The river clip plays continuously as a seamless 7-second loop (the last second c
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis · anime.js · Three.js · Leaflet / react-leaflet · self-hosted fonts (Playfair Display, Manrope, Cormorant Garamond).
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis · motion · anime.js · Three.js · Leaflet / react-leaflet · self-hosted fonts (Playfair Display, Manrope, Cormorant Garamond).

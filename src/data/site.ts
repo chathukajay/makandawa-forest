@@ -1,12 +1,13 @@
 /**
  * Every word on the page that is not species data.
- * Items marked [EDIT] are placeholders for the group to complete.
+ * Edit the content here — components read from this file.
  */
 
 export const nav = [
   { label: "Discover", href: "#discover" },
   { label: "Biodiversity", href: "#biodiversity" },
   { label: "Experiences", href: "#experiences" },
+  { label: "Packages", href: "#packages" },
   { label: "Research", href: "#research" },
   { label: "Conserve", href: "#conservation" },
   { label: "Quiz", href: "#quiz" },
@@ -145,7 +146,7 @@ export const research = {
   eyebrow: "04 — Research & Learning Centre",
   heading: "Learning the forest, one species at a time",
   intro:
-    "Our campaign's research and learning centre introduces visitors to how scientists study a rainforest — and how anyone can help. Details of the centre below are placeholders for our group to complete.",
+    "Our campaign's research and learning centre introduces visitors to how scientists study a rainforest — and how anyone can help.",
   pillars: [
     { title: "Biodiversity research", body: "Recording which species live where, and how populations change over time." },
     { title: "Wildlife & plant identification", body: "Using field guides, photographs and expert help to name species correctly." },
@@ -155,13 +156,13 @@ export const research = {
     { title: "Learn with us", body: "Opportunities for students and visitors to join observation and learning activities." },
   ],
   placeholders: [
-    { k: "Centre name", v: "[EDIT] Name of your research & learning centre" },
-    { k: "Location", v: "[EDIT] Where it is, or 'exhibition stall'" },
-    { k: "Partners", v: "[EDIT] Only list confirmed partnerships" },
-    { k: "Current activities", v: "[EDIT] Surveys, workshops, field visits" },
-    { k: "Contact", v: "[EDIT] Email or social handle" },
+    { k: "Centre name", v: "NSBM Green University" },
+    { k: "Location", v: "Colombo" },
+    { k: "Partners", v: "Kithulgala Research" },
+    { k: "Current activities", v: "Wandering around the forest — field walks and observation" },
+    { k: "Contact", v: "chathuka500@gmail.com" },
   ],
-};
+};;
 
 export const conservation = {
   eyebrow: "A message for future generations",
@@ -365,14 +366,17 @@ export const project = {
   university: "NSBM Green University",
   faculty: "Faculty of Business · Department of Marketing & Tourism",
   module: "Tourism Marketing",
-  group: "[EDIT] Group name",
-  students: ["[EDIT] Student name 1", "[EDIT] Student name 2", "[EDIT] Student name 3", "[EDIT] Student name 4"],
   objectives: [
     "Promote Makandawa and Kitulgala as a responsible nature-tourism destination.",
-    "Raise awareness of the forest's endemic biodiversity.",
-    "Encourage conservation and leave-no-trace behaviour.",
-    "[EDIT] Add your own objective",
+    "Raise awareness of the forest's endemic biodiversity and why it needs protection.",
+    "Encourage conservation and leave-no-trace behaviour among visitors.",
+    "Introduce sustainable camping, glamping and yoga & meditation packages that support the local community.",
+    "Share verified, source-based information instead of guesswork.",
   ],
-  activities: ["[EDIT] Field visit / research activity", "[EDIT] Exhibition stall & QR campaign", "[EDIT] Awareness posters & social media"],
+  activities: [
+    "Field visit to Makandawa Forest Reserve, Kitulgala",
+    "Exhibition stall with a QR-code digital guide",
+    "Awareness posters and the Wild Escape package launch",
+  ],
   closing: ["Explore nature.", "Discover biodiversity.", "Support conservation."],
 };

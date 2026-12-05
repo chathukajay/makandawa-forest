@@ -6,6 +6,7 @@ import { Discover, StatsBand } from "@/components/Discover";
 import { Experiences } from "@/components/Experiences";
 import { Gallery } from "@/components/Gallery";
 import { Header } from "@/components/Header";
+import { Packages } from "@/components/Packages";
 import { HeroLiving } from "@/components/HeroLiving";
 import { Preloader } from "@/components/Preloader";
 import { Quiz } from "@/components/Quiz";
@@ -24,6 +25,7 @@ export default function Home() {
         <Discover />
         <Biodiversity />
         <Experiences />
+        <Packages />
         <Research />
         <Conservation />
         <DidYouKnow />

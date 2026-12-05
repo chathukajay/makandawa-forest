@@ -45,9 +45,10 @@ export function Experiences() {
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 0.8,
+            scrub: 0.5,
             invalidateOnRefresh: true,
             anticipatePin: 1,
+            fastScrollEnd: true,
           },
         });
         gsap.utils.toArray<HTMLElement>("[data-exp-img]", track).forEach((img) => {
@@ -108,7 +109,7 @@ function ExperienceCard({ e, i }: { e: Experience; i: number }) {
       <div className="absolute inset-0 overflow-hidden">
         <div data-exp-img className="absolute -inset-x-[10%] inset-y-0">
           {e.image ? (
-            <Image src={e.image} alt="" fill sizes="(min-width:1024px) 34vw, 80vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
+            <Image src={e.image} alt="" fill loading="eager" sizes="(min-width:1024px) 34vw, 80vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
           ) : (
             <SpeciesPhoto wiki={e.wiki} alt="" category="birds" large showCredit={false} className="absolute inset-0 size-full" />
           )}

@@ -53,20 +53,27 @@ export function Research() {
             </figure>
           </div>
 
-          <div data-reveal className="mt-14 rounded-[24px] border-2 border-dashed border-earth/25 bg-paper p-6">
+          <div data-reveal className="mt-14 rounded-[24px] border border-ink/10 bg-paper p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="label text-earth">Centre details</p>
-              <span className="rounded-full bg-amber/25 px-2.5 py-1 text-[0.64rem] font-bold tracking-wide text-earth uppercase">To be completed by our group</span>
+              <span className="rounded-full bg-emerald/15 px-2.5 py-1 text-[0.64rem] font-bold tracking-wide text-emerald uppercase">Wild Escape campaign</span>
             </div>
             <dl className="mt-4 divide-y divide-ink/8">
               {research.placeholders.map((r) => (
                 <div key={r.k} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
                   <dt className="text-[0.82rem] font-semibold text-ink/55">{r.k}</dt>
-                  <dd className="text-[0.92rem] text-ink/80">{r.v}</dd>
+                  <dd className="text-[0.92rem] text-ink/80">
+                    {r.v.includes("@") ? (
+                      <a href={`mailto:${r.v}`} className="text-emerald underline decoration-emerald/30 underline-offset-2 hover:decoration-emerald">
+                        {r.v}
+                      </a>
+                    ) : (
+                      r.v
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-[0.76rem] text-ink/50">We list only real facilities, projects and partners. Edit these in src/data/site.ts.</p>
           </div>
         </div>
       </div>
