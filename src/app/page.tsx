@@ -33,8 +33,8 @@ export default function Home() {
         <Gallery />
         <Visit />
         <About />
-        <Closing />
       </main>
+      <Closing />
     </SmoothScroll>
   );
 }

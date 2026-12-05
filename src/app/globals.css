@@ -173,6 +173,13 @@ html.lenis body {
   background: linear-gradient(135deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.08));
 }
 
+/* Meadow footer: headline sized for three lines in this theme */
+.mk-footer .mrf-h {
+  max-width: 18ch;
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 300;
+}
+
 /* Reveal defaults (GSAP takes over when motion is allowed). */
 [data-reveal] {
   will-change: transform, opacity;

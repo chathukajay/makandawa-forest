@@ -1,6 +1,10 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { bookingEmail } from "@/data/packages";
 import { project, refs } from "@/data/site";
+import { scrollToHash } from "@/lib/motion";
+import MeadowRiseFooter from "./MeadowRiseFooter";
 import { useReveal } from "@/lib/useReveal";
 import { Leaf } from "./ui/Botanical";
 
@@ -76,60 +80,96 @@ export function About() {
   );
 }
 
+/** Site footer — the Meadow Rise footer, recoloured to the Makandawa palette. */
 export function Closing() {
-  const ref = useReveal<HTMLElement>();
-  const all = Object.values(refs);
-  return (
-    <>
-      <section ref={ref} aria-label="Closing message" className="relative grid min-h-[90svh] place-items-center overflow-hidden bg-night px-5 py-28 text-center text-cream">
-        <video className="absolute inset-0 size-full object-cover opacity-55" src="/media/river-loop.mp4" poster="/media/poster.jpg" autoPlay muted loop playsInline preload="none" aria-hidden="true" />
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_50%,rgba(9,26,21,0.35),rgba(9,26,21,0.92))]" />
-        <div className="relative">
-          <p data-reveal className="label text-moss">Thank you for exploring</p>
-          <h2 className="mt-6 font-display text-[clamp(2.4rem,8vw,7.5rem)] leading-[0.98] font-medium uppercase">
-            {project.closing.map((l, i) => (
-              <span key={l} data-reveal data-delay={i * 0.12} className={`block ${i === 1 ? "accent normal-case text-moss" : ""}`}>
-                {l}
-              </span>
-            ))}
-          </h2>
-          <a data-reveal href="#top" className="mt-12 inline-flex items-center gap-3 rounded-full bg-cream py-2 pr-2 pl-6 text-[0.95rem] font-semibold text-night hover:bg-moss">
-            Back to the canopy
-            <span className="grid size-10 place-items-center rounded-full bg-night text-cream">↑</span>
-          </a>
-        </div>
-      </section>
+  const mark = (
+    <svg className="mrf-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <circle className="mrf-draw" cx="16" cy="16" r="14.6" pathLength={1} style={{ "--d": 1250 } as CSSProperties} />
+      <path className="mrf-draw" d="M16 26V11" pathLength={1} style={{ "--d": 1350 } as CSSProperties} />
+      <path className="mrf-draw" d="M16 18c-5.2 0-8-3-8-8 5.2 0 8 3 8 8z" pathLength={1} style={{ "--d": 1450 } as CSSProperties} />
+      <path className="mrf-draw" d="M16 13.5c0-4.4 2.4-7 7.6-7 0 4.4-2.6 7-7.6 7z" pathLength={1} style={{ "--d": 1560 } as CSSProperties} />
+    </svg>
+  );
 
-      <footer className="bg-night px-5 pt-16 pb-10 text-cream/70 sm:px-8 md:px-[5vw]">
-        <div className="grid gap-10 border-t border-cream/10 pt-12 lg:grid-cols-[1fr_1.6fr]">
-          <div>
-            <p className="font-display text-[1.6rem] text-cream">Makandawa</p>
-            <p className="mt-2 max-w-sm text-[0.9rem] leading-relaxed">
-              A digital rainforest guide by students of {project.university} for the Wild Escape: Discover Makandawa campaign. Not an official Forest Department website.
-            </p>
-            <p className="accent mt-6 text-[1.2rem] text-sand">Protect the forest today, preserve life for tomorrow.</p>
-          </div>
-          <div>
-            <p className="label text-moss">References & credits</p>
-            <ul className="mt-4 grid gap-x-8 gap-y-2 text-[0.82rem] sm:grid-cols-2">
-              {all.map((r) => (
-                <li key={r.url}>
-                  <a href={r.url} target="_blank" rel="noreferrer" className="hover:text-cream">
-                    {r.label} ↗
-                  </a>
-                </li>
-              ))}
-              <li>Placeholder species & heritage photos: Wikipedia / Wikimedia Commons (credited in the viewers).</li>
-              <li>Aerial river footage: our campaign video.</li>
-              <li>Field photographs: our group&apos;s visit to Makandawa. Some wildlife photos were collected online by our group — photographer credits to be added.</li>
-            </ul>
-          </div>
-        </div>
-        <div className="mt-12 flex flex-col gap-2 text-[0.75rem] text-cream/40 sm:flex-row sm:justify-between">
-          <span>© 2026 Wild Escape · {project.university}</span>
-          <span>Information compiled from the sources above — please report corrections to our group.</span>
-        </div>
-      </footer>
-    </>
+  return (
+    <MeadowRiseFooter
+      name="Makandawa"
+      brandHref="#top"
+      logo={mark}
+      heading={"Explore nature.\n*Discover biodiversity.*\nSupport conservation."}
+      subheading="Thank you for exploring Makandawa Forest with us. Come and see it for yourself — responsibly."
+      cta={{ label: "See our packages", href: "#packages" }}
+      tagline="A student-built digital guide to Makandawa Forest Reserve, Kitulgala — by the Wild Escape team. Not an official Forest Department website."
+      placeholder="Email me package updates"
+      successMessage="Your mail app is opening — send the email to join our updates list."
+      onSubscribe={(email) => {
+        window.location.href = `mailto:${bookingEmail}?subject=${encodeURIComponent("Keep me updated — Wild Escape: Discover Makandawa")}&body=${encodeURIComponent(`Please add ${email} to your updates list.`)}`;
+      }}
+      columns={[
+        {
+          title: "Explore",
+          links: [
+            { label: "Discover", href: "#discover" },
+            { label: "Biodiversity", href: "#biodiversity" },
+            { label: "Experiences", href: "#experiences" },
+            { label: "Gallery", href: "#gallery" },
+            { label: "Visit & map", href: "#visit" },
+          ],
+        },
+        {
+          title: "Packages",
+          links: [
+            { label: "Camping", href: "#packages" },
+            { label: "Glamping", href: "#packages" },
+            { label: "Yoga & meditation", href: "#packages" },
+            { label: "Group travel", href: "#packages" },
+            { label: "Email us", href: `mailto:${bookingEmail}` },
+          ],
+        },
+        {
+          title: "Sources",
+          links: [
+            { label: "Forest Department", href: refs.forestDept.url, external: true },
+            { label: "Kithulgala KBA", href: refs.kba.url, external: true },
+            { label: "BirdLife IBA", href: refs.iba.url, external: true },
+            { label: "IUCN Red List", href: refs.iucn.url, external: true },
+            { label: "Wikipedia — Kitulgala", href: refs.wikiKitulgala.url, external: true },
+            { label: "OpenStreetMap", href: refs.osm.url, external: true },
+          ],
+        },
+      ]}
+      socials={[]}
+      copyright={`© 2026 Wild Escape · ${project.university}. Photos: our team, campaign footage & Wikimedia Commons.`}
+      legal={[{ label: "Back to the canopy ↑", href: "#top" }]}
+      preset="meadow"
+      palette={{
+        sky: ["#f3eedf", "#e5e4cf"],
+        haze: "#dfe0cb",
+        glow: "#fff1cf",
+        hills: [
+          ["#c9cfb3", "#b3ba9c"],
+          ["#a9b88e", "#879770"],
+          ["#8ea56c", "#677d4b"],
+          ["#6f8d55", "#4d6a3b"],
+          ["#3f6a4c", "#284a35"],
+          ["#1c4837", "#102d24"],
+        ],
+        ground: "#091a15",
+        ink: "#18251e",
+        sub: "#3d4a40",
+        pill: "#faf9f3",
+        pillInk: "#102d24",
+        text: "#f3eedf",
+        muted: "#a7b88a",
+        line: "rgba(243, 238, 223, 0.14)",
+      }}
+      seed={7}
+      className="mk-footer"
+      height="1040px"
+      heroHeight="clamp(540px, 76svh, 760px)"
+      fontFamily='"Manrope Variable", "Manrope", system-ui, sans-serif'
+      serifFamily='"Cormorant Garamond", Georgia, serif'
+      onNavigate={scrollToHash}
+    />
   );
 }
