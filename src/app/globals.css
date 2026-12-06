@@ -253,3 +253,193 @@ html.lenis body {
     transform: translateY(200%);
   }
 }
+
+/* ------------------------------------------------------------------
+   ScrollVine — vine scroll bar with a climbing toque macaque
+   ------------------------------------------------------------------ */
+@media (min-width: 768px) and (pointer: fine) {
+  /* The vine replaces the native bar on desktop; keyboard and wheel scrolling are unchanged. */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+.sv-rail {
+  position: fixed;
+  top: 92px;
+  bottom: 16px;
+  right: 6px;
+  width: 40px;
+  z-index: 40;
+  pointer-events: none;
+}
+.sv-vine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sv-vine-base,
+.sv-vine-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sv-vine-base {
+  stroke: rgb(167 184 138 / 0.32);
+  stroke-width: 2;
+}
+.sv-vine-fill {
+  stroke: #5e8a49;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 2px rgb(9 26 21 / 0.35));
+}
+.sv-leaf {
+  fill: #7fa060;
+  opacity: 0.75;
+  transform-box: view-box;
+  animation: sv-leaf 4.6s ease-in-out infinite alternate;
+}
+@keyframes sv-leaf {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+.sv-hit {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 18px;
+  margin-left: -9px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sv-berries {
+  position: absolute;
+  inset: 0;
+}
+.sv-berry {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  padding: 0;
+  border: 1.5px solid #faf9f3;
+  border-radius: 50%;
+  background: #c2453b;
+  box-shadow: 0 2px 6px rgb(9 26 21 / 0.35);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.sv-berry::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.sv-berry::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  translate: 4px -50%;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #091a15;
+  color: #f3eedf;
+  font: 600 11px/1.2 var(--font-sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.35s var(--ease-forest);
+}
+.sv-berry:hover::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.sv-monkey {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 58px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  filter: drop-shadow(0 4px 6px rgb(9 26 21 / 0.35));
+}
+.sv-dragging .sv-monkey {
+  cursor: grabbing;
+}
+.sv-swing {
+  transform-origin: 24px 5px;
+  animation: sv-sway 3.4s ease-in-out infinite alternate;
+}
+@keyframes sv-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+.sv-arm-l { transform-origin: 19px 31px; }
+.sv-arm-r { transform-origin: 29px 31px; }
+.sv-leg-l { transform-origin: 20px 47px; }
+.sv-leg-r { transform-origin: 28px 47px; }
+.sv-tail {
+  transform-origin: 27px 47px;
+  animation: sv-tail 2.6s ease-in-out infinite alternate;
+}
+@keyframes sv-tail {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(8deg); }
+}
+.sv-eyes {
+  transform-origin: 24px 26.3px;
+  animation: sv-blink 5s infinite;
+}
+@keyframes sv-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+/* Climbing: hands and feet alternate, the sway quickens. */
+.sv-climbing .sv-swing { animation-duration: 0.7s; }
+.sv-climbing .sv-arm-l { animation: sv-arm 0.34s ease-in-out infinite alternate; }
+.sv-climbing .sv-arm-r { animation: sv-arm 0.34s ease-in-out infinite alternate-reverse; }
+.sv-climbing .sv-leg-l { animation: sv-leg 0.34s ease-in-out infinite alternate-reverse; }
+.sv-climbing .sv-leg-r { animation: sv-leg 0.34s ease-in-out infinite alternate; }
+@keyframes sv-arm {
+  from { transform: rotate(-11deg) translateY(2px); }
+  to { transform: rotate(9deg) translateY(-1.5px); }
+}
+@keyframes sv-leg {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(10deg); }
+}
+.sv-up .sv-swing { animation-direction: alternate-reverse; }
+
+@media (max-width: 767px) {
+  .sv-rail {
+    top: 84px;
+    right: 1px;
+    width: 22px;
+  }
+  .sv-monkey {
+    width: 26px;
+    height: 34px;
+    pointer-events: none;
+  }
+  .sv-hit,
+  .sv-berries,
+  .sv-leaf {
+    display: none;
+  }
+  .sv-vine-base { stroke-width: 1.5; }
+  .sv-vine-fill { stroke-width: 2; }
+}
+@media (pointer: coarse) {
+  .sv-hit,
+  .sv-berries {
+    display: none;
+  }
+}

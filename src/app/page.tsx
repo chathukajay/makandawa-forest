@@ -11,6 +11,7 @@ import { HeroLiving } from "@/components/HeroLiving";
 import { Preloader } from "@/components/Preloader";
 import { Quiz } from "@/components/Quiz";
 import { Research } from "@/components/Research";
+import { ScrollVine } from "@/components/ScrollVine";
 import { Visit } from "@/components/Visit";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 
@@ -19,6 +20,7 @@ export default function Home() {
     <SmoothScroll>
       <Preloader />
       <Header />
+      <ScrollVine />
       <main>
         <HeroLiving />
         <StatsBand />

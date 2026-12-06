@@ -52,9 +52,6 @@ export function Gallery() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-[0.8rem] text-cream/45">
-        Add your group&apos;s photographs to <code className="text-cream/70">public/images/gallery/</code> and list them in <code className="text-cream/70">src/data/site.ts</code>. Wildlife and heritage images are loaded from Wikipedia / Wikimedia Commons and credited in the viewer.
-      </p>
 
       {open !== null && <Lightbox items={items} index={open} setIndex={setOpen} />}
     </section>
